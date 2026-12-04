@@ -17,7 +17,7 @@ export async function fetchData(path, method = "GET", body) { // method = "GET" 
 
     if (!res.ok) {
         const error = await res.json().catch(() => ({}));
-        throw new Error(error.message ?? `Fejl ${res.status}`);
+        throw new Error(error.msg ?? `Fejl ${res.status}`);
     }
 
     if (res.status === 204) return null;
