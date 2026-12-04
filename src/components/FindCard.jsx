@@ -10,7 +10,6 @@ function FindCard() {
         <Link to={String(find.findId)}>
             <p>20-08-2026</p>
             <p>Birkerød</p>
-            <p>En flot sten</p>
             <p>Her skal der vises nogle kategorier</p>
         </Link>
     );
