@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { fetchData } from "../util/api";
 import { useEffect, useState } from "react";
 
@@ -40,6 +40,8 @@ function FindDetails() {
             <dt>Billede</dt>
             
         </dl>
+
+        <Link to={`/users/${userId}/finds`}>Tilbage til mine fund</Link>
         </>
     );
 }
