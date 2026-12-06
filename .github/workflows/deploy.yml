@@ -1,0 +1,67 @@
+name: Deploy Frontend to DigitalOcean
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the React project
+        run: npm run build
+
+      - name: Sync files to DigitalOcean Droplet using rsync
+        env:
+          DO_DROPLET_IP: ${{ secrets.DO_DROPLET_IP }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
+        run: |
+          # Start SSH agent
+          eval "$(ssh-agent -s)"
+
+          # Configure non-interactive passphrase entry
+          ASKPASS_SCRIPT=$(mktemp)
+          printf '#!/bin/sh\nprintf "%%s\\n" "$SSH_PASSPHRASE"\n' > "$ASKPASS_SCRIPT"
+          chmod 700 "$ASKPASS_SCRIPT"
+
+          export SSH_ASKPASS="$ASKPASS_SCRIPT"
+          export SSH_ASKPASS_REQUIRE=force
+
+          # Load and unlock private key
+          printf '%s\n' "$SSH_PRIVATE_KEY" | ssh-add -
+
+          # Clean up
+          rm -f "$ASKPASS_SCRIPT"
+          unset SSH_PASSPHRASE SSH_PRIVATE_KEY SSH_ASKPASS SSH_ASKPASS_REQUIRE
+
+          SSH_USER="jetty"
+          APP_NAME="stensamler"
+          REMOTE_PATH="/home/jetty/deployment/site/$APP_NAME/"
+
+          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" ./dist/ "$SSH_USER@$DO_DROPLET_IP:$REMOTE_PATH"
+
+          # Stop SSH agent
+          ssh-agent -k
