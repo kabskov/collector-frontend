@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import FindGallery from "./pages/FindGallery";
 import Layout from "./components/Layout";
 import Find from "./pages/Find";
+import CreateFind from "./pages/CreateFind";
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
             <Route path="users/:userId" element={<Dashboard />} />
             <Route path="users/:userId/finds" element={<FindGallery />} />
             <Route path="users/:userId/finds/:findId" element={<Find />} />
+            <Route path="users/:userId/new-find" element={<CreateFind />} />
           </Route>
         </Routes>
       </BrowserRouter>
