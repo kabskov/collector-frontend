@@ -9,6 +9,7 @@ function FindsList() {
 
     const { userId } = useParams();
     const [finds, setFinds] = useState([]);
+    const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -26,6 +27,18 @@ function FindsList() {
         loadFinds();
     }, [userId]);
 
+    useEffect(() => {
+        async function loadCategories() {
+            try {
+                const categoryData = await fetchData(`/categories`);
+                setCategories(categoryData);
+            } catch(err) {
+                setError(err.message);
+            }
+        }
+        loadCategories();
+    }, [userId]);
+
     if (loading) return <p>Henter fund...</p>;
     if (error) return <p>{error}</p>;
 
@@ -33,7 +46,7 @@ function FindsList() {
         <>
         <div>
             {finds.map((find) => (
-                <FindCard key={find.findId} find={find} />
+                <FindCard key={find.findId} find={find} categories={categories} />
             ))}
         </div>
         </>
