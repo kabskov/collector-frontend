@@ -51,7 +51,7 @@ function FindDetails() {
             <dt>Kategorier</dt>
         
             <dt>Billede</dt>
-            
+            <img src={find.photoURL} alt="Billede af et stenfund" width={100} />
         </dl>
 
         <button onClick={deleteFind}>Slet fund</button>
