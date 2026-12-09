@@ -8,7 +8,7 @@ function Dashboard() {
         <>
         <h1>Min side</h1>
 
-        <Link to="/finds">Opret nyt fund</Link>
+        <Link to={`/users/${userId}/new-find`}>Opret nyt fund</Link>
         <Link to={`/users/${userId}/finds`}>Se mine fund</Link>
         </>
     );
