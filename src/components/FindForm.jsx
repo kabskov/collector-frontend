@@ -3,16 +3,6 @@ import { fetchData } from "../util/api";
 import { useNavigate, useParams } from "react-router";
 import CategoryPicker from "./CategoryPicker";
 
-//Felter, der læses fra state
-//Kald til fetchData med POST og indholdet som body
-
-// sti: /finds
-// SKAL med: dato skrevet som yyyy-MM-dd, 
-// photoURL og mindst en kategori.
-// note og findSpotKeyword er valgfrie.
-// userId kommer fra token. 
-// findId og findSpotName sættes af serveren.
-
 function FindForm() {
     const init = { date: "", photoURL: "", categoryIds: [], note: "", findSpotKeyword: "" };
     const [find, setFind] = useState(init);
@@ -57,7 +47,7 @@ function FindForm() {
             </form>
             {error && <p>{error}</p>}
         </div>
-    )
+    );
 }
 
 export default FindForm;
