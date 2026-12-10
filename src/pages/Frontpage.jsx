@@ -1,6 +1,6 @@
 import Login from "../components/Login";
 import { fetchData } from "../util/api";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { useState } from "react";
 
 function Frontpage() {
@@ -22,6 +22,7 @@ function Frontpage() {
         <>
         <Login login={login} />
         {error && <p>{error}</p>}
+        <Link to={`/users/register`}>Opret bruger</Link>
         </>
     );
 }
