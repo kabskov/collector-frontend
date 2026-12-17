@@ -4,9 +4,11 @@ import { fetchData } from "../util/api";
 import FindForm from "../finds/FindForm";
 import { useFind } from "../finds/useFind";
 import styles from "../shared/forms.module.css";
+import { useAuth } from "../auth/useAuth";
 
 function EditFindPage() {
-    const { userId, findId } = useParams();
+    const { userId } = useAuth();
+    const { findId } = useParams();
     const { find, loading, error } = useFind(userId, findId);
     const navigate = useNavigate();
     const [updateError, setUpdateError] = useState("");
@@ -31,9 +33,12 @@ function EditFindPage() {
     return (
         <div className={styles.page}>
             <h1>Redigér fund</h1>
-            <FindForm initialValues={find} onSubmit={updateFind} />
+            <FindForm initialValues={find} onSubmit={updateFind}>
+                <Link to={`/users/${userId}/finds/${findId}`} className={styles.secondary}>
+                    Annullér redigering
+                </Link>
+            </FindForm>
             {updateError && <p className={styles.error}>{updateError}</p>}
-            <Link to={`/users/${userId}/finds/${findId}`} className={styles.link}>Annullér redigering</Link>
         </div>
     );
 }

@@ -18,8 +18,10 @@ function Login({ onLogin }) {
         <div className={styles.card}>
             <h2>Login</h2>
             <form onSubmit={performLogin} className={styles.form}>
-                <input type="email" placeholder="E-mail" id="email" onChange={onChange} value={loginCredentials.email} />
-                <input type="password" placeholder="Password" id="password" onChange={onChange} value={loginCredentials.password} />
+                <label htmlFor="email">E-mail</label>
+                <input type="email" id="email" autoComplete="email" onChange={onChange} value={loginCredentials.email} />
+                <label htmlFor="password">Adgangskode</label>
+                <input type="password" id="password" autoComplete="current-password" onChange={onChange} value={loginCredentials.password} />
                 <button type="submit">Login</button>
             </form>
         </div>

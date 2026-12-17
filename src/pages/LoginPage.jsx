@@ -26,9 +26,9 @@ export default function LoginPage() {
 
     return (
         <div className={styles.page}>
-        <Login onLogin={login} />
-        {error && <p className={styles.error}>{error}</p>}
-        <Link to={`/users/register`} className={styles.link}>Opret bruger</Link>
+            <Login onLogin={login} />
+            {error && <p className={styles.error}>{error}</p>}
+            <Link to={`/users/register`} className={styles.link}>Opret bruger</Link>
         </div>
     );
 }

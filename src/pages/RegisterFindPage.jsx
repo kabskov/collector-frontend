@@ -21,9 +21,9 @@ function RegisterFindPage() {
 
     return (
         <div className={styles.page}>
-        <h1>Opret fund</h1>
-        <FindForm onSubmit={createFind} />
-        {error && <p className={styles.error}>{error}</p>}
+            <h1>Opret fund</h1>
+            <FindForm onSubmit={createFind} />
+            {error && <p className={styles.error}>{error}</p>}
         </div>
     );
 }
