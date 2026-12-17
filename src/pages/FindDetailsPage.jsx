@@ -1,12 +1,14 @@
-import { useNavigate, useParams, Link } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import FindDetails from "../finds/FindDetails";
 import { useState } from "react";
 import { fetchData } from "../util/api";
 import { useFind } from "../finds/useFind";
 import styles from "../shared/forms.module.css";
+import { useAuth } from "../auth/useAuth";
 
 function FindDetailsPage() {
-    const { userId, findId } = useParams();
+    const { userId } = useAuth();
+    const { findId } = useParams();
     const { find, loading, error } = useFind(userId, findId);
     const [deleteError, setDeleteError] = useState("");
     const navigate = useNavigate();
@@ -30,7 +32,6 @@ function FindDetailsPage() {
         <div className={styles.page}>
             <FindDetails find={find} onDelete={deleteFind} />
             {deleteError && <p className={styles.error}>{deleteError}</p>}
-            <Link to={`/users/${userId}/finds`} className={styles.link}>Tilbage til mine fund</Link>
         </div>
     );
 }

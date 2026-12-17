@@ -3,9 +3,11 @@ import { useCategories } from "../categories/useCategories";
 import CategoryBadge from "../categories/CategoryBadge";
 import { formatDate } from "../util/formatDate";
 import styles from "./FindDetails.module.css";
+import { useAuth } from "../auth/useAuth";
 
 function FindDetails({ find, onDelete }) {
-    const { userId, findId } = useParams();
+    const { userId } = useAuth();
+    const { findId } = useParams();
     const { categories } = useCategories();
 
     return (
@@ -40,9 +42,8 @@ function FindDetails({ find, onDelete }) {
                 </dl>
 
                 <div className={styles.actions}>
-                    <Link to={`/users/${userId}/finds/${findId}/edit`} className={styles.edit}>
-                        Redigér fund
-                    </Link>
+                    <Link to={`/users/${userId}/finds/${findId}/edit`} className={styles.edit}>Redigér fund</Link>
+                    <Link to={`/users/${userId}/finds`} className={styles.back}>Tilbage til mine fund</Link>
                     <button onClick={onDelete} className={styles.delete}>Slet fund</button>
                 </div>
             </div>
