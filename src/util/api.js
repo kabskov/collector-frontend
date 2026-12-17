@@ -16,6 +16,11 @@ export async function fetchData(path, method = "GET", body) { // method = "GET" 
     });
 
     if (!res.ok) {
+        if (res.status === 401 && token) {
+            localStorage.removeItem("jwt");
+            localStorage.removeItem("userId");
+            window.location.href = "/";
+        }
         const error = await res.json().catch(() => ({}));
         throw new Error(error.msg ?? `Fejl ${res.status}`);
     }
