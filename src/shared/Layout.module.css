@@ -1,0 +1,79 @@
+.header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: var(--color-accent);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.link {
+    padding: 0.4rem 0.9rem;
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: 10px 14px 11px 15px / 14px 10px 15px 11px;
+}
+
+.link:hover {
+    background: var(--color-bg);
+}
+
+.active {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.active:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+}
+
+.actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Dæmpede knapper i headeren, så de ikke konkurrerer med sidens hovedknapper */
+.actions button {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    font-weight: 500;
+    padding: 0.4rem 0.9rem;
+}
+
+.actions button:hover {
+    background: var(--color-bg);
+    transform: none;
+}
+
+.main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+}
