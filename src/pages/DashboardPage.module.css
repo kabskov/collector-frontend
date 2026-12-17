@@ -1,0 +1,42 @@
+.title {
+    margin-bottom: 1.5rem;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 2rem 1.5rem;
+    text-decoration: none;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 18px 24px 20px 26px / 24px 18px 26px 20px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.choice:nth-child(2) {
+    border-radius: 24px 18px 26px 20px / 18px 24px 20px 26px;
+}
+
+.choice:hover {
+    color: var(--color-text);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-text) 15%, transparent);
+}
+
+.choiceTitle {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.choiceText {
+    color: var(--color-muted);
+}

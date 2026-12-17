@@ -1,0 +1,51 @@
+import { useState } from "react";
+import CategoryPicker from "../categories/CategoryPicker";
+import styles from "../shared/forms.module.css";
+
+function FindForm({ onSubmit, initialValues }) {
+    const init = { date: "", photoURL: "", categoryIds: [], note: "", findSpotKeyword: "" };
+    const [find, setFind] = useState(initialValues ?? init);
+    const [error, setError] = useState("");
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        if (find.categoryIds.length === 0) {
+            setError("Et fund skal have mindst en kategori!");
+            return;
+        }
+
+        setError("");
+        onSubmit(find);
+    }
+
+    const onChange = (event) => {
+        setFind({ ...find, [event.target.id]: event.target.value });
+    }
+
+    return (
+        <div className={styles.card}>
+            <form onSubmit={handleSubmit} className={styles.form}>
+                <label htmlFor="date">Dato</label>
+                <input type="date" id="date" onChange={onChange} value={find.date} required />
+                <label htmlFor="photoURL">Billede</label>
+                <input type="url" placeholder="Indsæt URL til billede" id="photoURL" onChange={onChange} value={find.photoURL} required />
+                <CategoryPicker selected={find.categoryIds} onChange={(ids) => setFind({ ...find, categoryIds: ids })} />
+                <label htmlFor="note">Note</label>
+                <textarea placeholder="Her kan du skrive en note" id="note" onChange={onChange} value={find.note} />
+                {initialValues ? (
+                    <p>Fundsted: {initialValues.findSpotName}</p>
+                ) : (
+                    <>
+                        <label htmlFor="findSpotKeyword">Fundsted</label>
+                        <input type="text" placeholder="Indtast søgeord til fundsted" id="findSpotKeyword" onChange={onChange} value={find.findSpotKeyword} />
+                    </>
+                )}
+                <button type="submit">Gem fund</button>
+            </form>
+            {error && <p className={styles.error}>{error}</p>}
+        </div>
+    );
+}
+
+export default FindForm;
