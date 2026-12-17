@@ -1,6 +1,7 @@
 import FindsList from "../finds/FindsList";
 import { useAuth } from "../auth/useAuth";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { fetchData } from "../util/api";
 
 function FindsPage() {
@@ -29,7 +30,11 @@ function FindsPage() {
     return (
         <>
             <h1>Mine fund</h1>
-            <FindsList finds={finds} />
+            {finds.length === 0 ? (
+                <p>Du har ingen fund endnu. <Link to={`/users/${userId}/new-find`}>Opret dit første fund</Link></p>
+            ) : (
+                <FindsList finds={finds} />
+            )}
         </>
     );
 }
