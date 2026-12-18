@@ -6,10 +6,20 @@ import styles from "./FindCard.module.css";
 
 function FindCard({ find }) {
     const { categories } = useCategories();
-    
+
+    const addDefaultImage = (event) => {
+        event.currentTarget.onerror = null;
+        event.currentTarget.src = "/placeholder.jpg";
+    }
+
     return (
         <Link to={String(find.findId)} className={styles.card}>
-            <img src={find.photoURL} alt="Billede af et stenfund" className={styles.image} />
+            <img
+                src={find.photoURL}
+                alt="Billede af et stenfund"
+                onError={addDefaultImage}
+                className={styles.image} />
+            
             <div className={styles.body}>
                 <p className={styles.date}>{formatDate(find.date)}</p>
                 <p className={styles.spot}>{find.findSpotName}</p>

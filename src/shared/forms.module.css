@@ -66,3 +66,8 @@
     background: color-mix(in srgb, var(--color-warm) 45%, var(--color-surface));
     transform: rotate(-1deg);
 }
+
+.hint {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}

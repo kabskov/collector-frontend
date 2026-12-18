@@ -30,7 +30,10 @@ function FindForm({ onSubmit, initialValues, apiError, children }) {
                 <label htmlFor="date">Dato</label>
                 <input type="date" id="date" onChange={onChange} value={find.date} required />
                 <label htmlFor="photoURL">Billede</label>
-                <input type="url" placeholder="Indsæt URL til billede" id="photoURL" onChange={onChange} value={find.photoURL} required />
+                <input type="url" placeholder="https://i.imgur.com/..." id="photoURL" aria-describedby="photoURL-hint" onChange={onChange} value={find.photoURL} required />
+                <small id="photoURL-hint" className={styles.hint}>
+                    Brug et direkte billedlink, f.eks. fra Imgur. Højreklik på billedet og vælg "Kopiér billedadresse". Linket slutter typisk på .jpg eller .png.
+                </small>
                 <CategoryPicker selected={find.categoryIds} onChange={(ids) => setFind({ ...find, categoryIds: ids })} />
                 <label htmlFor="note">Note</label>
                 <textarea placeholder="Her kan du skrive en note" id="note" onChange={onChange} value={find.note} />

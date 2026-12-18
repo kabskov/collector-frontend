@@ -10,9 +10,18 @@ function FindDetails({ find, onDelete }) {
     const { findId } = useParams();
     const { categories } = useCategories();
 
+    const addDefaultImage = (event) => {
+        event.currentTarget.onerror = null;
+        event.currentTarget.src = "/placeholder.jpg";
+    }
+
     return (
         <article className={styles.details}>
-            <img src={find.photoURL} alt="Billede af et stenfund" className={styles.image} />
+            <img
+                src={find.photoURL}
+                alt="Billede af et stenfund"
+                onError={addDefaultImage}
+                className={styles.image} />
 
             <div className={styles.info}>
                 <dl className={styles.list}>
