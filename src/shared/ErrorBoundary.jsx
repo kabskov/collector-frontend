@@ -1,7 +1,7 @@
 import { Component } from "react";
 import { Link } from "react-router";
 import ErrorBanner from "./ErrorBanner";
-import styles from "./forms.module.css";
+import buttonStyles from "../shared/buttons.module.css"
 
 class ErrorBoundary extends Component {
     state = { hasError: false };
@@ -20,7 +20,7 @@ class ErrorBoundary extends Component {
             return (
                 <div>
                     <ErrorBanner errorMessage={"Åh nej! Der er sket en uventet fejl. Prøv igen, eller gå tilbage til forsiden."} />
-                    <Link to="/" className={styles.secondary}>Til forsiden</Link>
+                    <Link to="/" className={buttonStyles.secondary}>Til forsiden</Link>
                 </div>
             );
         }

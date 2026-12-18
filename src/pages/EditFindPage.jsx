@@ -6,6 +6,7 @@ import { useFind } from "../finds/useFind";
 import styles from "../shared/forms.module.css";
 import { useAuth } from "../auth/useAuth";
 import ErrorBanner from "../shared/ErrorBanner";
+import buttonStyles from "../shared/buttons.module.css"
 
 function EditFindPage() {
     const { userId } = useAuth();
@@ -37,7 +38,7 @@ function EditFindPage() {
         <div className={styles.page}>
             <h1>Redigér fund</h1>
             <FindForm initialValues={find} onSubmit={updateFind} apiError={updateError}>
-                <Link to={`/users/${userId}/finds/${findId}`} className={styles.secondary}>
+                <Link to={`/users/${userId}/finds/${findId}`} className={buttonStyles.secondary}>
                     Annullér redigering
                 </Link>
             </FindForm>

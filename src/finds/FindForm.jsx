@@ -2,6 +2,7 @@ import { useState } from "react";
 import CategoryPicker from "../categories/CategoryPicker";
 import styles from "../shared/forms.module.css";
 import ErrorBanner from "../shared/ErrorBanner";
+import buttonStyles from "../shared/buttons.module.css"
 
 function FindForm({ onSubmit, initialValues, apiError, children }) {
     const init = { date: "", photoURL: "", categoryIds: [], note: "", findSpotKeyword: "" };
@@ -45,7 +46,7 @@ function FindForm({ onSubmit, initialValues, apiError, children }) {
                         <input type="text" placeholder="Indtast søgeord til fundsted" id="findSpotKeyword" onChange={onChange} value={find.findSpotKeyword} />
                     </>
                 )}
-                <div className={styles.actions}>
+                <div className={buttonStyles.actions}>
                     <button type="submit">Gem fund</button>
                     {children}
                 </div>

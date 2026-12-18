@@ -63,3 +63,9 @@
 .andet {
     border-radius: 6px;
 }
+
+.group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
