@@ -5,6 +5,7 @@ import FindForm from "../finds/FindForm";
 import { useFind } from "../finds/useFind";
 import styles from "../shared/forms.module.css";
 import { useAuth } from "../auth/useAuth";
+import ErrorBanner from "../shared/ErrorBanner";
 
 function EditFindPage() {
     const { userId } = useAuth();
@@ -14,6 +15,8 @@ function EditFindPage() {
     const [updateError, setUpdateError] = useState("");
 
     async function updateFind(updated) {
+        setUpdateError("");
+
         try {
             await fetchData(`/users/${userId}/finds/${findId}`, "PATCH", {
                 date: updated.date,
@@ -28,17 +31,16 @@ function EditFindPage() {
     }
 
     if (loading) return <p>Henter fund...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorBanner errorMessage={error} />;
 
     return (
         <div className={styles.page}>
             <h1>Redigér fund</h1>
-            <FindForm initialValues={find} onSubmit={updateFind}>
+            <FindForm initialValues={find} onSubmit={updateFind} apiError={updateError}>
                 <Link to={`/users/${userId}/finds/${findId}`} className={styles.secondary}>
                     Annullér redigering
                 </Link>
             </FindForm>
-            {updateError && <p className={styles.error}>{updateError}</p>}
         </div>
     );
 }

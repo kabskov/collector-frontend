@@ -3,6 +3,7 @@ import { useAuth } from "../auth/useAuth";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { fetchData } from "../util/api";
+import ErrorBanner from "../shared/ErrorBanner";
 
 function FindsPage() {
     const { userId } = useAuth();
@@ -25,7 +26,7 @@ function FindsPage() {
     }, [userId]);
 
     if (loading) return <p>Henter fund...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorBanner errorMessage={error} />
 
     return (
         <>

@@ -17,12 +17,6 @@
     margin: 0.5rem 0 0;
 }
 
-.error {
-    margin: 1rem 0 0;
-    color: var(--color-error);
-    font-weight: 600;
-}
-
 .choices {
     display: flex;
     flex-wrap: wrap;

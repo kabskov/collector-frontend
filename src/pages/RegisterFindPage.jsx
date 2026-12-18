@@ -11,19 +11,24 @@ function RegisterFindPage() {
     const { userId } = useAuth();
 
     async function createFind(find) {
+        setError("");
+        
         try {
             await fetchData("/finds", "POST", find);
             navigate(`/users/${userId}/finds`);
         } catch (err) {
-            setError(err.message);
+            if (err.status === 404) {
+                setError("Kunne ikke finde fundstedet. Prøv med et andet søgeord.");
+            } else {
+                setError(err.message);
+            }
         }
     }
 
     return (
         <div className={styles.page}>
             <h1>Opret fund</h1>
-            <FindForm onSubmit={createFind} />
-            {error && <p className={styles.error}>{error}</p>}
+            <FindForm onSubmit={createFind} apiError={error} />
         </div>
     );
 }

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import CategoryPicker from "../categories/CategoryPicker";
 import styles from "../shared/forms.module.css";
+import ErrorBanner from "../shared/ErrorBanner";
 
-function FindForm({ onSubmit, initialValues, children }) {
+function FindForm({ onSubmit, initialValues, apiError, children }) {
     const init = { date: "", photoURL: "", categoryIds: [], note: "", findSpotKeyword: "" };
     const [find, setFind] = useState(initialValues ?? init);
     const [error, setError] = useState("");
@@ -46,7 +47,7 @@ function FindForm({ onSubmit, initialValues, children }) {
                     {children}
                 </div>
             </form>
-            {error && <p className={styles.error}>{error}</p>}
+            <ErrorBanner errorMessage={error || apiError} />
         </div>
     );
 }

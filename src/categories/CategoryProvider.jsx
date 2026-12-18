@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchData } from "../util/api";
 import { CategoryContext } from "./useCategories";
+import ErrorBanner from "../shared/ErrorBanner";
 
 export default function CategoryProvider({ children }) {
     const [categories, setCategories] = useState([]);
@@ -22,7 +23,7 @@ export default function CategoryProvider({ children }) {
     }, []);
 
     if (loading) return <p>Henter kategorier...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorBanner errorMessage={error} />
 
     return (
         <CategoryContext.Provider value={{ categories }}>

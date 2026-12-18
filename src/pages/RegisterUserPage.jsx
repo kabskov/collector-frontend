@@ -9,6 +9,8 @@ function RegisterUserPage() {
     const navigate = useNavigate();
 
     async function createUser(name, email, password) {
+        setError("");
+
         try {
             await fetchData("/users", "POST", { name, email, password });
             navigate("/");
@@ -21,8 +23,7 @@ function RegisterUserPage() {
     return (
         <div className={styles.page}>
             <h1>Opret bruger</h1>
-            <UserForm onCreateUser={createUser} />
-            {error && <p className={styles.error}>{error}</p>}
+            <UserForm onCreateUser={createUser} apiError={error} />
             <Link to={"/"} className={styles.link}>Har du allerede en bruger? Log ind her.</Link>
         </div>
     );

@@ -4,6 +4,7 @@ import { useNavigate, Link, Navigate } from "react-router";
 import { useState } from "react";
 import { useAuth } from "../auth/useAuth";
 import styles from "../shared/forms.module.css";
+import ErrorBanner from "../shared/ErrorBanner";
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -27,7 +28,7 @@ export default function LoginPage() {
     return (
         <div className={styles.page}>
             <Login onLogin={login} />
-            {error && <p className={styles.error}>{error}</p>}
+            <ErrorBanner errorMessage={error} />
             <Link to={`/users/register`} className={styles.link}>Opret bruger</Link>
         </div>
     );

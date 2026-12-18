@@ -1,7 +1,8 @@
 import { useState } from "react";
 import styles from "../shared/forms.module.css";
+import ErrorBanner from "../shared/ErrorBanner";
 
-function UserForm({ onCreateUser }) {
+function UserForm({ onCreateUser, apiError }) {
     const init = { name: "", email: "", password: "" };
     const [user, setUser] = useState(init);
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -36,7 +37,7 @@ function UserForm({ onCreateUser }) {
                 <input type="password" id="confirmPassword" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
                 <button type="submit">Opret bruger</button>
             </form>
-            {error && <p className={styles.error}>{error}</p>}
+            <ErrorBanner errorMessage={error || apiError} />
         </div>
     );
 }

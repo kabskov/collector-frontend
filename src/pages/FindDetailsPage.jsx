@@ -5,6 +5,7 @@ import { fetchData } from "../util/api";
 import { useFind } from "../finds/useFind";
 import styles from "../shared/forms.module.css";
 import { useAuth } from "../auth/useAuth";
+import ErrorBanner from "../shared/ErrorBanner";
 
 function FindDetailsPage() {
     const { userId } = useAuth();
@@ -26,12 +27,12 @@ function FindDetailsPage() {
     }
 
     if (loading) return <p>Henter fund...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorBanner errorMessage={error} />;
 
     return (
         <div className={styles.page}>
             <FindDetails find={find} onDelete={deleteFind} />
-            {deleteError && <p className={styles.error}>{deleteError}</p>}
+            <ErrorBanner errorMessage={deleteError} />
         </div>
     );
 }
