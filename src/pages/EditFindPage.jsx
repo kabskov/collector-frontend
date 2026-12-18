@@ -18,16 +18,25 @@ function EditFindPage() {
     async function updateFind(updated) {
         setUpdateError("");
 
+        const keyword = updated.findSpotKeyword.trim();
+
+        const body = {
+            date: updated.date,
+            photoURL: updated.photoURL,
+            categoryIds: updated.categoryIds,
+            note: updated.note,
+        };
+        if (keyword) body.findSpotKeyword = keyword;
+
         try {
-            await fetchData(`/users/${userId}/finds/${findId}`, "PATCH", {
-                date: updated.date,
-                photoURL: updated.photoURL,
-                categoryIds: updated.categoryIds,
-                note: updated.note,
-            });
+            await fetchData(`/users/${userId}/finds/${findId}`, "PATCH", body);
             navigate(`/users/${userId}/finds/${findId}`);
         } catch (err) {
-            setUpdateError(err.message);
+            if (err.status === 404 && keyword) {
+                setUpdateError("Kunne ikke finde fundstedet. Prøv med et andet søgeord.");
+            } else {
+                setUpdateError(err.message);
+            }
         }
     }
 
