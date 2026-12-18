@@ -1,11 +1,13 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import { Link, NavLink, Outlet, useNavigate, useLocation } from "react-router";
 import { useAuth } from "../auth/useAuth";
 import ThemeToggle from "./ThemeToggle";
+import ErrorBoundary from "./ErrorBoundary";
 import styles from "./Layout.module.css";
 
 function Layout() {
     const { isLoggedIn, userId, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
 
     function handleLogout() {
         logout();
@@ -37,7 +39,9 @@ function Layout() {
             </header>
 
             <main className={styles.main}>
-                <Outlet />
+                <ErrorBoundary key={location.pathname}>
+                    <Outlet />
+                </ErrorBoundary>
             </main>
         </div>
     );
