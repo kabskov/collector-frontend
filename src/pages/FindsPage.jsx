@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { fetchData } from "../util/api";
 import ErrorBanner from "../shared/ErrorBanner";
+import buttonStyles from "../shared/buttons.module.css";
+import styles from "./FindsPage.module.css";
 
 function FindsPage() {
     const { userId } = useAuth();
@@ -32,7 +34,12 @@ function FindsPage() {
         <>
             <h1>Mine fund</h1>
             {finds.length === 0 ? (
-                <p>Du har ingen fund endnu. <Link to={`/users/${userId}/new-find`}>Opret dit første fund</Link></p>
+                <div className={styles.empty}>
+                    <p>Du har ingen gemte fund.</p>
+                    <Link to={`/users/${userId}/new-find`} className={buttonStyles.primary}>
+                    Opret dit først fund
+                    </Link>
+                </div>
             ) : (
                 <FindsList finds={finds} />
             )}
