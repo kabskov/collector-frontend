@@ -57,7 +57,18 @@ The token is valid for 1 hour. When it expires, it is removed and the user has t
 The backend returns errors as `{ "status": 404, "msg": "..." }`. `fetchData` uses the status code to choose a Danish message for the user and logs the English `msg` to the console.
 
 ## Deployment
-Deployed through CI/CD: GitHub Actions builds the app, and Caddy serves the static files over HTTPS.
+
+The frontend is built into static files and served by Caddy on a DigitalOcean Droplet. The backend runs as a separate service: it is a Docker container, built by its own GitHub Actions workflow, pushed to Docker Hub and updated on the Droplet by Watchtower.
+
+**Pipeline (frontend):**
+1. A push (or merge) to `main` triggers a GitHub Actions workflow.
+2. The workflow runs `npm ci` and `npm run build`, which produces the `dist/` folder.
+3. `dist/` is synced to the Droplet with `rsync` over SSH (the key and server IP are stored as GitHub secrets).
+4. Caddy serves the files from the mounted site directory over HTTPS on a subdomain. Caddy is configured with `try_files {path} /index.html`, so React Router routes also work when the page is reloaded.
+
+**Environment:** `VITE_API_URL` is set in `.env.development` and `.env.production`. Both point to the deployed backend (`https://katarinakrogh.dk/api/v1`), since the backend is not run locally during development. To use a local backend, change the value in `.env.development`. Vite embeds the value at build time, so the app has to be rebuilt to change it. The values are public and contain no secrets.
+
+**CORS:** The backend uses Javalin's CORS plugin and allows requests from any origin. Preflight (`OPTIONS`) requests are let through before authentication, so the browser's check succeeds. The actual requests still require a valid JWT.
 
 ## Known limitations
 - Photos are external links, so they can disappear. There is no image upload.
