@@ -13,6 +13,7 @@ Stensamleren (The Rock Collector) is a web app for rock collectors who want to d
 - Create, view, edit and delete your own finds
 - Choose one or more categories per find
 - Photo via link (e.g. from Imgur), with a fallback image if the link is broken
+- Add or change the find spot after a find has been created
 - Light/dark theme
 
 ## Tech stack
@@ -61,7 +62,6 @@ Deployed through CI/CD: GitHub Actions builds the app, and Caddy serves the stat
 ## Known limitations
 - Photos are external links, so they can disappear. There is no image upload.
 - Find ids in the URLs are global (shared by all users), so one user's finds can have ids like 1, 2 and 5.
-- The find spot cannot be changed after a find has been created.
 
 ## Credits
 Placeholder image: Eva Bronzini, Pexels.
